@@ -1,0 +1,84 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<conio.h>
+#include<string.h>
+#include<ctype.h>
+#include<time.h>
+//estructura nombre: user
+//estudiar arreglos y dinamicos 
+struct user{
+       char usna[50]; //username
+       char usid[10]; //usuario id
+       char pass[10]; //password
+       char usty[2]; //user type
+              }bd[30]; //bd Base de datos, nombre fisico de la estructura 
+//nombre logico y nombre fisico (accesar a esos datos)
+
+//declaración de variables globales 
+int i,j; //contadores 
+//prototipo de funcion 
+int In(int n);  //In: Iingresar datos a la escritura (parametro)
+void Out(int p);  //p: posicion
+
+main(){
+       char opc; //opciones menu
+       int nr=0; //numero de registros que se almacenan en estructura
+       do{
+           system("cls"); 
+           printf("1.Crear usuarios\n"); 
+           printf("2.Mostrar usuarios\n");
+           printf("3.Buscar usuarios\n");
+           printf("4.Consulta por tipo de usuario\n"); 
+           printf("5.Salir\n"); 
+           printf("OPCION: "); 
+           opc=getch(); 
+           system("cls");
+           switch(opc){
+                       case '1': 
+                       nr=In(nr); 
+                       break; 
+                       case '2':
+                        for(i=0;i<nr;i++)
+                                          Out(i); 
+                                          getch(); 
+                                          break;    
+                       case '5':
+                            break; 
+                            
+                       }
+           }while(opc!='5'); 
+   }
+ int In(int n){
+     char res;
+     i=n; 
+     do{
+          system("cls"); 
+          printf("User name: "); gets(bd[i].usna); //para leerlo se lee atraves del nombre fisico
+          strupr(bd[i].usna);
+          printf("User ID  : "); gets(bd[i].usid); strupr(bd[i].usid);
+          //Para encriptar una contraseña no tiene que hacer eco?
+          printf("Password : "); 
+                             for(j=0;bd[i].pass[j-1]!=char(13);j++)
+                                   bd[i].pass[j]=getch();
+                                   if(bd[i].pass[j]!=char(13)){
+                                                                printf("*");
+                                                                }
+                                   bd[i].pass[j-1]='\0'; //Fin de cadena
+                                   
+          printf("\nUser type: "); gets(bd[i].usty); strupr(bd[i].usty);
+          i++; 
+          printf("¿Desea ingresar otro usuario?[s/n]: ");
+          res=tolower(getch()); //pasar a minuscula todo
+          
+          
+          }while(res!='n'); 
+          return i; 
+     }            
+               
+void Out(int p){
+     printf("%s\t",bd[p].usna);
+     printf("%s\t",bd[p].usid);
+     printf("%s\t",bd[p].pass);
+     printf("%s\n",bd[p].usty);
+     
+     }
